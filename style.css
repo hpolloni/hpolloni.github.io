@@ -1,0 +1,51 @@
+:root {
+  color-scheme: light dark;
+  --paper: #fcfbf8;
+  --ink: #232928;
+  --muted: #58635f;
+  --rule: #d4dbd6;
+  --link: #00635c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #161a1a;
+    --ink: #ebece7;
+    --muted: #acb9b6;
+    --rule: #394543;
+    --link: #88dbcd;
+  }
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  margin: auto;
+  max-width: 42rem;
+  padding: 0 5vw;
+  font: 1rem/1.6 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+header, header nav, .entry { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; align-items: baseline; }
+header { justify-content: space-between; border-bottom: 1px solid var(--rule); padding: 2rem 0 1rem; }
+header a { color: inherit; text-decoration: none; }
+.name { font-weight: 700; font-size: 1.2rem; letter-spacing: -.03em; }
+main { margin: clamp(2.5rem, 7vw, 5rem) auto; }
+a { color: var(--link); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration: underline 2px; }
+h1, h2, h3 { font-family: system-ui, sans-serif; line-height: 1.2; letter-spacing: -.03em; }
+h1 { font-size: 1.65rem; margin-bottom: 1rem; }
+article h1 { font-size: clamp(2rem, 5vw, 2.7rem); }
+article, .intro { font: clamp(1.15rem, 2vw, 1.25rem)/1.7 Georgia, serif; }
+.intro { font-size: clamp(1.3rem, 3vw, 1.6rem); line-height: 1.55; margin-bottom: 3.5rem; }
+.entry { padding: .8rem 0; border-bottom: 1px solid var(--rule); }
+.entry a { flex: 1 1 16rem; }
+time, footer, .sequence { font: .95rem/1.6 system-ui, sans-serif; color: var(--muted); }
+time { min-width: 7rem; }
+footer, .sequence { border-top: 1px solid var(--rule); padding: 1.3rem 0 2rem; }
+.sequence a { display: block; margin-bottom: .5rem; }
+blockquote { margin: 1.5em 0; padding-left: 1em; border-left: 3px solid var(--link); }
+code { font-size: .87em; }
+pre, table { display: block; overflow: auto; }
+pre { padding: 1rem; line-height: 1.45; }
+table { border-collapse: collapse; }
+th, td { padding: .4rem .8rem; border: 1px solid var(--rule); }
+img, svg { max-width: 100%; height: auto; }
