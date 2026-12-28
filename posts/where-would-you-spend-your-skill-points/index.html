@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  <title>Part I - Where Would You Spend Your Skill Points · Herman Polloni</title>
+  <meta name="author" content="Herman Polloni">
+  <meta name="description" content="Herman Polloni writes about distributed systems, reliability, engineering judgment, technical leadership, and AI in software engineering.">
+  <meta property="og:title" content="Part I - Where Would You Spend Your Skill Points · Herman Polloni">
+  <meta property="og:description" content="Herman Polloni writes about distributed systems, reliability, engineering judgment, technical leadership, and AI in software engineering.">
+  <meta property="og:url" content="https://hpolloni.github.io/posts/where-would-you-spend-your-skill-points/">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://hpolloni.github.io/posts/where-would-you-spend-your-skill-points/">
+  <link rel="alternate" type="application/rss+xml" title="Herman Polloni" href="/index.xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <a class="name" href="/">Herman Polloni</a>
+    <nav aria-label="Main">
+      <a href="/posts/">Archive</a>
+      <a href="/series/">Series</a>
+      <a href="/about/">About</a>
+    </nav>
+  </header>
+  <main>
+<article>
+  <h1>Part I - Where Would You Spend Your Skill Points</h1>
+  
+    <time datetime="2026-12-27">December 27, 2026</time>
+    
+  
+  <p>What makes a Senior Engineer a Senior Engineer?</p>
+<p>That&rsquo;s the question Riot set out to answer back in 2016 in <a href="https://www.riotgames.com/en/news/debugging-titles-part-i">Debugging Titles</a>. In it, they presented a framework for thinking about career growth that emphasized value delivered and player impact over authority and title.</p>
+<p>This framework has always resonated with me. It&rsquo;s a series that I often recommend to my mentees. As an RPG player, the parallels to stats, skill progression, specialization and party composition just made it click. Even for those who have never played an RPG, there&rsquo;s something useful about breaking down an otherwise fairly ambiguous concept like career growth into individual attributes, each with its own progression.</p>
+<p>Ten years later, with AI changing the way I develop software, I started wondering how much of the advice I&rsquo;ve been giving my mentees over the years is still relevant.</p>
+<h2 id="the-stats">The Stats</h2>
+<p>Most career frameworks I&rsquo;ve come across, including Amazon&rsquo;s, start with a set of titles and work backwards to define what&rsquo;s expected of an engineer at each level. They are useful when trying to answer the question <em>&ldquo;What do I need to do to become a Senior Engineer?&rdquo;</em></p>
+<p>What I like about Riot&rsquo;s approach is that it helps answer a slightly different question: <em>&ldquo;What kind of engineer do I want to become?&rdquo;</em></p>
+<p>Riot identified six attributes:</p>
+<ul>
+<li><strong>Programming:</strong> Your ability to design, implement, debug and maintain software.</li>
+<li><strong>Subject Matter Expertise:</strong> Your depth of knowledge and experience in a particular domain.</li>
+<li><strong>People Leadership:</strong> Your ability to build and lead teams and develop the people around you.</li>
+<li><strong>Craft Leadership:</strong> Your ability to mentor other engineers in their craft and influence technical direction.</li>
+<li><strong>Product Sense:</strong> Your ability to understand customer needs and contribute to the design and vision of a product.</li>
+<li><strong>Delivery Methods:</strong> Your ability to apply and improve the processes through which software is delivered.</li>
+</ul>
+<p>Much like in an RPG, there&rsquo;s an opportunity cost associated with developing each of these attributes. I could spend a skill point on Stamina and be a little tankier, or on Dexterity and be a little more agile. Similarly, I could spend an hour learning about database internals (Subject Matter Expertise) or an hour mentoring another engineer on software design (Craft Leadership).</p>
+<p>Neither is inherently a better investment than the other. It depends on the kind of engineer I want to become and, to some extent, the composition of my &ldquo;party.&rdquo;</p>
+<p>This opportunity cost means that two engineers with different stats can provide comparable value to an organization. If I were to put together a team of engineers, I&rsquo;d probably prefer it that way (egos and all&hellip;).</p>
+<p>And unlike RPGs (except for Dwarf Fortress), masteries can decay over time. An engineer who spends several years in a different role might see their Programming mastery decay while their People Leadership mastery improves.</p>
+<h2 id="so-whats-changed">So, what&rsquo;s changed?</h2>
+<p>Not much, to be honest.</p>
+<p>I still need to figure out how to develop the engineers I work with. In fact, one of the motivation for this series was to give advice to junior engineers in the age of AI. (People Leadership)</p>
+<p>I still need to be able to influence technical direction, establish engineering practices and get a group of engineers to agree on a solution to a problem that has several perfectly reasonable solutions. (Craft Leadership)</p>
+<p>I can certainly build the wrong thing considerably faster these days. (Product Sense)</p>
+<p>I would argue that the ability to recognize when a development process is ineffective and what to do about it is more relevant than ever. (Delivery Methods)</p>
+<p>When I was conducting coding interviews at Amazon, one of the things we looked for was the candidate&rsquo;s ability to &ldquo;translate ideas into code.&rdquo;. Well&hellip;I have a bunch of AI agents that are pretty good at that these days.</p>
+<p>Would I still recommend that a junior engineer invest a significant portion of their time in coding? Absolutely. Would I distribute that time differently? Probably. Personally, I&rsquo;d put more emphasis on code comprehension, problem decomposition and debugging than I would have ten years ago. (Programming)</p>
+<p>I can ask an AI agent to explain the trade-offs between two different strategies for compacting data on disk (leveled vs. tiered compaction in an LSM tree, for those of you interested in database internals). Whether changing that strategy would improve the availability of a distributed database during a large-scale recovery event is a more interesting question. Developing that understanding is something I&rsquo;d still be willing to invest my time in. (Subject Matter Expertise)</p>
+<h2 id="gaining-experience">Gaining experience</h2>
+<p>There&rsquo;s a small problem with some of the advice I just gave.</p>
+<p>I recommended that junior engineers spend more time developing their debugging skills. Well&hellip; how did I develop mine? By spending a considerable amount of time debugging software, a good portion of which I had written myself.</p>
+<p>Today, depending on the nature of the problem, I might just delegate the whole investigation to an AI agent.</p>
+<p>Initially, I was wondering how junior engineers would go about developing these skills if they were to do the same. Then I remembered that masteries decay over time. Turns out I have the same problem.</p>
+<p>Whether you&rsquo;ve been developing software for a year or 20, you still need to sharpen your skills. I suspect we&rsquo;ll have to be a little more deliberate about how we go about doing that.</p>
+<p>I&rsquo;ll take a stab at that in the next two articles.</p>
+<ul>
+<li>Part II - Technical Skills and Delivery.</li>
+<li>Part III - Leadership and Product Sense.</li>
+</ul>
+
+  
+    <nav class="sequence" aria-label="Leveling Up in the Age of AI">
+      <a href="/series/leveling-up-in-the-age-of-ai/">Leveling Up in the Age of AI</a>
+      
+      
+        
+          
+          
+        
+      
+    </nav>
+  
+</article>
+</main>
+  <footer><a href="/index.xml">RSS</a> · <a href="https://github.com/hpolloni">GitHub</a></footer>
+  
+</body>
+</html>

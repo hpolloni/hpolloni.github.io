@@ -4,5 +4,16 @@
     <link>https://hpolloni.github.io/</link>
     <description>Herman Polloni writes about distributed systems, reliability, engineering judgment, technical leadership, and AI in software engineering.</description>
     
+    <item>
+      <title>Part I - Where Would You Spend Your Skill Points</title>
+      <link>https://hpolloni.github.io/posts/where-would-you-spend-your-skill-points/</link>
+      <guid>https://hpolloni.github.io/posts/where-would-you-spend-your-skill-points/</guid>
+      <pubDate>Sun, 27 Dec 2026 15:35:03 -0800</pubDate>
+      <description>What makes a Senior Engineer a Senior Engineer?
+That’s the question Riot set out to answer back in 2016 in Debugging Titles. In it, they presented a framework for thinking about career growth that emphasized value delivered and player impact over authority and title.
+This framework has always resonated with me. It’s a series that I often recommend to my mentees. As an RPG player, the parallels to stats, skill progression, specialization and party composition just made it click. Even for those who have never played an RPG, there’s something useful about breaking down an otherwise fairly ambiguous concept like career growth into individual attributes, each with its own progression.
+</description>
+    </item>
+    
   </channel>
 </rss>
