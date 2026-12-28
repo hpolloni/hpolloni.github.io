@@ -34,10 +34,24 @@ a:hover { text-decoration: underline 2px; }
 h1, h2, h3 { line-height: 1.2; letter-spacing: -.015em; }
 h1 { font-size: 1.65rem; margin-bottom: 1rem; }
 article h1 { font-size: clamp(2rem, 5vw, 2.7rem); }
+.series-link { display: block; font-size: 1rem; font-weight: 600; }
+.series-link + h1 { margin-top: .5rem; }
+.reading-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 3px;
+  background: var(--link);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+@media print { .reading-progress { display: none; } }
 article { font-size: clamp(1.15rem, 2vw, 1.25rem); line-height: 1.7; }
 .intro { font-size: clamp(1.3rem, 3vw, 1.6rem); line-height: 1.55; margin-bottom: 3.5rem; }
 .entry { padding: .8rem 0; border-bottom: 1px solid var(--rule); }
-.entry a { flex: 1 1 16rem; }
+.entry > div { flex: 1 1 16rem; }
+.entry p { margin: .35rem 0 0; }
 time, footer, .sequence { font: .95rem/1.6 system-ui, sans-serif; color: var(--muted); }
 time { min-width: 7rem; }
 footer, .sequence { border-top: 1px solid var(--rule); padding: 1.3rem 0 2rem; }

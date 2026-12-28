@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   
   
-  <title>Part I - Where Would You Spend Your Skill Points · Herman Polloni</title>
+  <title>Leveling Up in the Age of AI - Part I · Herman Polloni</title>
   <meta name="author" content="Herman Polloni">
-  <meta name="description" content="Herman Polloni writes about distributed systems, reliability, engineering judgment, technical leadership, and AI in software engineering.">
-  <meta property="og:title" content="Part I - Where Would You Spend Your Skill Points · Herman Polloni">
-  <meta property="og:description" content="Herman Polloni writes about distributed systems, reliability, engineering judgment, technical leadership, and AI in software engineering.">
-  <meta property="og:url" content="https://hpolloni.github.io/posts/where-would-you-spend-your-skill-points/">
+  <meta name="description" content="Now that AI agents can write and debug code, which skills should junior engineers spend time developing? I started revisiting the advice I’ve given my mentees over the past decade and realized I had some homework to do myself.">
+  <meta property="og:title" content="Leveling Up in the Age of AI - Part I · Herman Polloni">
+  <meta property="og:description" content="Now that AI agents can write and debug code, which skills should junior engineers spend time developing? I started revisiting the advice I’ve given my mentees over the past decade and realized I had some homework to do myself.">
+  <meta property="og:url" content="https://hpolloni.github.io/posts/leveling-up-in-the-age-of-ai-part-i/">
   <meta property="og:type" content="article">
   <meta name="twitter:card" content="summary">
-  <link rel="canonical" href="https://hpolloni.github.io/posts/where-would-you-spend-your-skill-points/">
+  <link rel="canonical" href="https://hpolloni.github.io/posts/leveling-up-in-the-age-of-ai-part-i/">
   <link rel="alternate" type="application/rss+xml" title="Herman Polloni" href="/index.xml">
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -28,7 +28,11 @@
   </header>
   <main>
 <article>
-  <h1>Part I - Where Would You Spend Your Skill Points</h1>
+  
+  
+    <a class="series-link" href="/series/leveling-up-in-the-age-of-ai/">Leveling Up in the Age of AI</a>
+  
+  <h1>Leveling Up in the Age of AI - Part I</h1>
   
     <time datetime="2026-12-27">December 27, 2026</time>
     
@@ -59,7 +63,7 @@
 <p>I still need to be able to influence technical direction, establish engineering practices and get a group of engineers to agree on a solution to a problem that has several perfectly reasonable solutions. (Craft Leadership)</p>
 <p>I can certainly build the wrong thing considerably faster these days. (Product Sense)</p>
 <p>I would argue that the ability to recognize when a development process is ineffective and what to do about it is more relevant than ever. (Delivery Methods)</p>
-<p>When I was conducting coding interviews at Amazon, one of the things we looked for was the candidate&rsquo;s ability to &ldquo;translate ideas into code.&rdquo;. Well&hellip;I have a bunch of AI agents that are pretty good at that these days.</p>
+<p>When I was conducting coding interviews at Amazon, one of the things we looked for was the candidate&rsquo;s ability to &ldquo;translate ideas into code.&rdquo; Well&hellip;I have a bunch of AI agents that are pretty good at that these days.</p>
 <p>Would I still recommend that a junior engineer invest a significant portion of their time in coding? Absolutely. Would I distribute that time differently? Probably. Personally, I&rsquo;d put more emphasis on code comprehension, problem decomposition and debugging than I would have ten years ago. (Programming)</p>
 <p>I can ask an AI agent to explain the trade-offs between two different strategies for compacting data on disk (leveled vs. tiered compaction in an LSM tree, for those of you interested in database internals). Whether changing that strategy would improve the availability of a distributed database during a large-scale recovery event is a more interesting question. Developing that understanding is something I&rsquo;d still be willing to invest my time in. (Subject Matter Expertise)</p>
 <h2 id="gaining-experience">Gaining experience</h2>
@@ -68,25 +72,26 @@
 <p>Today, depending on the nature of the problem, I might just delegate the whole investigation to an AI agent.</p>
 <p>Initially, I was wondering how junior engineers would go about developing these skills if they were to do the same. Then I remembered that masteries decay over time. Turns out I have the same problem.</p>
 <p>Whether you&rsquo;ve been developing software for a year or 20, you still need to sharpen your skills. I suspect we&rsquo;ll have to be a little more deliberate about how we go about doing that.</p>
-<p>I&rsquo;ll take a stab at that in the next two articles.</p>
-<ul>
-<li>Part II - Technical Skills and Delivery.</li>
-<li>Part III - Leadership and Product Sense.</li>
-</ul>
+<p>I’ll take a stab at that in the next articles.</p>
 
   
-    <nav class="sequence" aria-label="Leveling Up in the Age of AI">
-      <a href="/series/leveling-up-in-the-age-of-ai/">Leveling Up in the Age of AI</a>
-      
-      
-        
-          
-          
-        
-      
-    </nav>
-  
+    
 </article>
+
+  <div class="reading-progress" aria-hidden="true"></div>
+  <script>
+    const bar = document.querySelector('.reading-progress');
+    const article = document.querySelector('article');
+    function updateProgress() {
+      const distance = article.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
+      const progress = distance > 0 ? Math.max(0, Math.min(1, window.scrollY / distance)) : 0;
+      bar.style.transform = `scaleX(${progress})`;
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    new ResizeObserver(updateProgress).observe(article);
+  </script>
+
 </main>
   <footer><a href="/index.xml">RSS</a> · <a href="https://github.com/hpolloni">GitHub</a></footer>
   
