@@ -5,6 +5,14 @@
     <description>Herman Polloni writes about distributed systems, reliability, engineering judgment, technical leadership, and AI in software engineering.</description>
     
     <item>
+      <title>Small models, Small tools</title>
+      <link>https://hpolloni.github.io/posts/small-models-small-tools/</link>
+      <guid>https://hpolloni.github.io/posts/small-models-small-tools/</guid>
+      <pubDate>Mon, 28 Dec 2026 14:13:07 -0800</pubDate>
+      <description>Experiments with small, local LLMs, shell scripts, and the good ol’ Unix philosophy</description>
+    </item>
+    
+    <item>
       <title>Leveling Up in the Age of AI - Part I</title>
       <link>https://hpolloni.github.io/posts/leveling-up-in-the-age-of-ai-part-i/</link>
       <guid>https://hpolloni.github.io/posts/leveling-up-in-the-age-of-ai-part-i/</guid>

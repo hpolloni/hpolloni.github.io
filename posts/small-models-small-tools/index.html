@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  <title>Small models, Small tools · Herman Polloni</title>
+  <meta name="author" content="Herman Polloni">
+  <meta name="description" content="Experiments with small, local LLMs, shell scripts, and the good ol’ Unix philosophy">
+  <meta property="og:site_name" content="Herman Polloni">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Small models, Small tools · Herman Polloni">
+<meta property="og:description" content="Experiments with small, local LLMs, shell scripts, and the good ol’ Unix philosophy">
+<meta property="og:url" content="https://hpolloni.github.io/posts/small-models-small-tools/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-28T14:13:07-08:00">
+<meta property="article:section" content="posts">
+<meta property="og:image" content="https://hpolloni.github.io/og-default.png">
+<meta property="og:image:alt" content="Small models, Small tools · Herman Polloni">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Small models, Small tools · Herman Polloni">
+<meta name="twitter:description" content="Experiments with small, local LLMs, shell scripts, and the good ol’ Unix philosophy">
+<meta name="twitter:image" content="https://hpolloni.github.io/og-default.png">
+<meta name="twitter:image:alt" content="Small models, Small tools · Herman Polloni">
+
+  <link rel="canonical" href="https://hpolloni.github.io/posts/small-models-small-tools/">
+  <link rel="alternate" type="application/rss+xml" title="Herman Polloni" href="/index.xml">
+  <link rel="icon" href="/favicon.ico?v=48ae4cf97bf8">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <a class="name" href="/">Herman Polloni</a>
+    <nav aria-label="Main">
+      <a href="/posts/">Archive</a>
+      <a href="/series/">Series</a>
+      <a href="/about/">About</a>
+    </nav>
+  </header>
+  <main>
+<article>
+  
+  
+  <h1>Small models, Small tools</h1>
+  
+    <time datetime="2026-12-28">December 28, 2026</time>
+    
+  
+  <p>Like many of you, I was affected by the recent snowstorm in Western Washington. I was without Internet for two days.</p>
+<p>Lucky me, I had been experimenting with running small language models locally and had a few of them sitting on my laptop. I figured this was a good time to see how much mileage I could get out of them.</p>
+<p>For context, I have a MacBook M4 with 16GB of unified memory. This puts some significant constraints on the size of the models I can run locally, particularly if I intend to use my laptop for anything else while running them.</p>
+<p>One of the models I had been pleasantly surprised with was Qwen3.5:9B. While I wouldn&rsquo;t entrust it with anything particularly complex, it&rsquo;s actually pretty good at a number of things, provided I keep the context small.</p>
+<h2 id="ollama-setup">Ollama setup</h2>
+<p>For those unfamiliar with running LLMs locally, there are a number of inference engines to choose from. I went with <a href="https://ollama.com/">Ollama</a> because of how ridiculously easy it is to get up and running.</p>
+<p>This isn&rsquo;t an article about Ollama, but for completeness, here&rsquo;s pretty much all I had to do:</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;tab-size:4;-webkit-text-size-adjust:none"><code class="language-fish" data-lang="fish"><span style="display:flex"><span><span style="color:#d2a8ff;font-weight:bold">brew</span> install ollama
+</span></span><span style="display:flex"><span><span style="color:#d2a8ff;font-weight:bold">ollama</span> serve
+</span></span></code></pre></div><p>And in a separate terminal:</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;tab-size:4;-webkit-text-size-adjust:none"><code class="language-fish" data-lang="fish"><span style="display:flex"><span><span style="color:#d2a8ff;font-weight:bold">ollama</span> pull <span style="color:#a5d6ff">&#39;qwen3.5:9b&#39;</span>
+</span></span></code></pre></div><p>Of course, given that I was without Internet, I had the foresight (a.k.a. dumb luck) to have done all of this beforehand.</p>
+<p>After setting up Ollama, you can just run the model locally by doing:</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;tab-size:4;-webkit-text-size-adjust:none"><code class="language-fish" data-lang="fish"><span style="display:flex"><span><span style="color:#d2a8ff;font-weight:bold">ollama</span> run qwen3.<span style="color:#a5d6ff">5</span>:9b
+</span></span></code></pre></div><p>That will drop you into a prompt where you can chat with the model.</p>
+<h2 id="it-supports-pipes">It supports pipes!</h2>
+<p>Now, this might be obvious to some of you, but it wasn&rsquo;t for me. <code>ollama run</code> supports pipes.</p>
+<p>You can do this:</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;tab-size:4;-webkit-text-size-adjust:none"><code class="language-fish" data-lang="fish"><span style="display:flex"><span><span style="color:#79c0ff">$ </span>echo <span style="color:#a5d6ff">&#34;You hear that, Mr Anderson&#34;</span> <span style="color:#ff7b72;font-weight:bold">|</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex"><span>  <span style="color:#d2a8ff;font-weight:bold">ollama</span> run <span style="color:#a5d6ff">&#39;qwen3.5:9b&#39;</span> <span style="color:#f0883e">--think</span><span style="color:#ff7b72;font-weight:bold">=</span>false <span style="color:#a5d6ff">&#34;Translate to Spanish&#34;</span>
+</span></span><span style="display:flex"><span>¿Lo ha oído usted, señor Anderson?
+</span></span></code></pre></div><p>Which means I can also do this:</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;tab-size:4;-webkit-text-size-adjust:none"><code class="language-fish" data-lang="fish"><span style="display:flex"><span><span style="color:#d2a8ff;font-weight:bold">git</span> diff <span style="color:#f0883e">--cached</span> <span style="color:#ff7b72;font-weight:bold">|</span> <span style="color:#79c0ff">\
+</span></span></span><span style="display:flex"><span>  <span style="color:#d2a8ff;font-weight:bold">ollama</span> run <span style="color:#a5d6ff">&#39;qwen3.5:9b&#39;</span> <span style="color:#f0883e">--think</span><span style="color:#ff7b72;font-weight:bold">=</span>false <span style="color:#a5d6ff">&#34;Write a conventional commit message&#34;</span>
+</span></span></code></pre></div><p>One of the things I&rsquo;ve always liked about Unix is it&rsquo;s <a href="https://en.wikipedia.org/wiki/Unix_philosophy">philosophy</a>: Write simple programs that do one thing well. Write programs that work well together. Use text as a common interface between them.</p>
+<p>Well&hellip; it just so happens that LLMs are pretty good at consuming and producing text. Granted, a general-purpose LLM is probably one of the worst examples of a program that does one thing well. But there&rsquo;s nothing stopping me from building a collection of small, purpose-built utilities around one.</p>
+<p>So I started adding functions to my <code>.zshrc</code>.</p>
+<p>The first thing I did was to stop typing <code>ollama run 'qwen3.5:9b'</code> every time I wanted to do something.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;tab-size:4;-webkit-text-size-adjust:none"><code class="language-fish" data-lang="fish"><span style="display:flex"><span><span style="color:#ff7b72">function</span> <span style="color:#d2a8ff;font-weight:bold">llm {</span>
+</span></span><span style="display:flex"><span>    <span style="color:#d2a8ff;font-weight:bold">ollama</span> run <span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">${</span><span style="color:#a5d6ff">LLM_MODEL:-qwen3.5:9b}&#34;</span> <span style="color:#f0883e">--think</span><span style="color:#ff7b72;font-weight:bold">=</span>false <span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">$@</span><span style="color:#a5d6ff">&#34;</span>
+</span></span><span style="display:flex"><span><span style="color:#ff7b72;font-weight:bold">}</span>
+</span></span></code></pre></div><p>I&rsquo;ve also disabled thinking mode because there&rsquo;s only so much time I&rsquo;m willing to wait for a command to run.</p>
+<h2 id="git-commit-messages">Git commit messages</h2>
+<p>I don&rsquo;t enjoy writing commit messages (or CR descriptions, for that matter). But, I do appreciate a well-written one when trying to figure out what the hell I was doing six months ago.</p>
+<p>Now, if you go and experiment with the following command:</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;tab-size:4;-webkit-text-size-adjust:none"><code class="language-fish" data-lang="fish"><span style="display:flex"><span><span style="color:#d2a8ff;font-weight:bold">git</span> diff <span style="color:#f0883e">--cached</span> <span style="color:#ff7b72;font-weight:bold">|</span> <span style="color:#d2a8ff;font-weight:bold">llm</span> <span style="color:#a5d6ff">&#34;Write a conventional commit message&#34;</span>
+</span></span></code></pre></div><p>You will discover a few oddities.</p>
+<p>For starters, these things are incredibly chatty. Depending on the model, you might get lucky and get a perfectly reasonable commit message wrapped in a Markdown code block, accompanied by an explanation of why it&rsquo;s a good commit message. If you&rsquo;re particularly unlucky, the model might decide to pick up where the diff left off and start writing code on your behalf.</p>
+<p>Then there&rsquo;s the issue of context size. A sufficiently large diff can easily exceed the context window you&rsquo;ve allocated to your model (in my case, it was 16K tokens).</p>
+<p>My first attempt was to arbitrarily limit the size of the diff.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;tab-size:4;-webkit-text-size-adjust:none"><code class="language-fish" data-lang="fish"><span style="display:flex"><span><span style="color:#d2a8ff;font-weight:bold">git</span> diff <span style="color:#f0883e">--cached</span> <span style="color:#ff7b72;font-weight:bold">|</span> <span style="color:#d2a8ff;font-weight:bold">head</span> <span style="color:#f0883e">-c</span> <span style="color:#a5d6ff">12000</span> <span style="color:#ff7b72;font-weight:bold">|</span> <span style="color:#d2a8ff;font-weight:bold">llm</span> <span style="color:#a5d6ff">&#34;Write a conventional commit message&#34;</span>
+</span></span></code></pre></div><p>But why 12,000. Why not 4,000 or 32,000?</p>
+<h2 id="down-the-rabbit-hole">Down the rabbit hole</h2>
+<p>One of my personal projects is an Atari 65XE emulator written in Rust. I had recently migrated its frontend from <code>minifb</code> to <code>SDL2</code>, which involved changes to the implementation, tests, requirements and design documentation.</p>
+<p>The resulting diff was 403,730 characters long. Before anyone questions my commit hygiene, the migration spanned several commits.</p>
+<p>Ollama provides some useful performance metrics when invoked with <code>--verbose</code>.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;tab-size:4;-webkit-text-size-adjust:none"><code class="language-txt" data-lang="txt"><span style="display:flex"><span>$ echo &#39;Hello!&#39; | llm --verbose
+</span></span><span style="display:flex"><span>Hello! How can I help you today? 😊
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>total duration:       600.942584ms
+</span></span><span style="display:flex"><span>load duration:        846µs
+</span></span><span style="display:flex"><span>prompt eval count:    14 token(s)
+</span></span><span style="display:flex"><span>prompt eval duration: 126.634958ms
+</span></span><span style="display:flex"><span>prompt eval rate:     110.55 tokens/s
+</span></span><span style="display:flex"><span>eval count:           11 token(s)
+</span></span><span style="display:flex"><span>eval duration:        472.069292ms
+</span></span><span style="display:flex"><span>eval rate:            23.30 tokens/s
+</span></span></code></pre></div><p>So, I did what any self-respecting systems programmer would do: I ran a benchmark. I generated commit messages using progressively larger portions of the same diff.</p>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: right">Characters</th>
+					<th style="text-align: right">Input tokens</th>
+					<th style="text-align: right">Prompt evaluation</th>
+					<th style="text-align: right">Total time</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: right">4,000</td>
+					<td style="text-align: right">1,405</td>
+					<td style="text-align: right">6.4s</td>
+					<td style="text-align: right">19.2s<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></td>
+			</tr>
+			<tr>
+					<td style="text-align: right">8,000</td>
+					<td style="text-align: right">2,601</td>
+					<td style="text-align: right">12.2s</td>
+					<td style="text-align: right">13.2s</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">12,000</td>
+					<td style="text-align: right">3,885</td>
+					<td style="text-align: right">18.4s</td>
+					<td style="text-align: right">23.1s</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">16,000</td>
+					<td style="text-align: right">5,100</td>
+					<td style="text-align: right">24.7s</td>
+					<td style="text-align: right">25.1s</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">24,000</td>
+					<td style="text-align: right">7,676</td>
+					<td style="text-align: right">38.0s</td>
+					<td style="text-align: right">38.9s</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">32,000</td>
+					<td style="text-align: right">10,201</td>
+					<td style="text-align: right">53.0s</td>
+					<td style="text-align: right">59.6s</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">40,000</td>
+					<td style="text-align: right">12,767</td>
+					<td style="text-align: right">25.5s<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup></td>
+					<td style="text-align: right">26.6s</td>
+			</tr>
+	</tbody>
+</table>
+<p>At roughly 200 tokens per second, I was running out of patience well before I ran out of context.</p>
+<p>Even worse, the quality of the message was&hellip; not good.</p>
+<p>Here&rsquo;s the commit message I got with 8,000 characters:</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;tab-size:4;-webkit-text-size-adjust:none"><code class="language-txt" data-lang="txt"><span style="display:flex"><span>docs: add launcher window doc and migrate minifb to SDL2
+</span></span></code></pre></div><p>And with 24,000:</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;tab-size:4;-webkit-text-size-adjust:none"><code class="language-txt" data-lang="txt"><span style="display:flex"><span>docs: design launcher window and SDL2 migration plan
+</span></span></code></pre></div><p>Turns out, <code>docs/</code> comes before <code>src/</code> in the alphabet.</p>
+<p>I was spending almost 40 seconds asking a language model to summarize the documentation changes associated with a migration it hadn&rsquo;t even had a chance to see the implementation of. Duh!</p>
+<p>On the other hand, git already has a perfectly good mechanism for summarizing the scope of a change <code>--stat</code>.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;tab-size:4;-webkit-text-size-adjust:none"><code class="language-txt" data-lang="txt"><span style="display:flex"><span>$ git diff --cached --stat | llm &#34;Write a conventional commit message&#34;
+</span></span><span style="display:flex"><span>...fluff...
+</span></span><span style="display:flex"><span>feat(sdl2): migrate windowing to SDL2 and implement controller input handling
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>Add core SDL2 integration via `src/window.rs`, `src/host_key.rs`, and `src/controller.rs` to
+</span></span><span style="display:flex"><span>replace the previous key-based system.
+</span></span><span style="display:flex"><span>Introduce comprehensive documentation for the migration strategy
+</span></span><span style="display:flex"><span>(`docs/design/sdl2-migration.md`) and architecture updates.
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>- Update CI pipeline and cargo configuration (`.github/workflows/ci.yml`,
+</span></span><span style="display:flex"><span>`.cargo/mutants.toml`).
+</span></span><span style="display:flex"><span>- Refactor keyboard mapping logic in `src/keymap.rs` to support the new SDL2 event model.
+</span></span><span style="display:flex"><span>- Expand verification requirements for input handling (`docs/verification/REQ-007.md`,
+</span></span><span style="display:flex"><span>`REQ-008.md`, `REQ-011.md`).
+</span></span><span style="display:flex"><span>- Update open issues and design specifications related to input and launcher configuration.
+</span></span><span style="display:flex"><span>...fluff...
+</span></span></code></pre></div><p>The results were substantially better. Of course, there&rsquo;s only so much information you can extract from file names and the number of lines added or removed. On one run, the model was ahead of myself and migrated the emulator to SDL3.</p>
+<p>So I decided to give it a little bit of both.</p>
+<h2 id="gmsg"><code>gmsg</code></h2>
+<p>After several iterations of an increasingly elaborate prompt, I ended up with this:</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;tab-size:4;-webkit-text-size-adjust:none"><code class="language-fish" data-lang="fish"><span style="display:flex"><span><span style="color:#ff7b72">function</span> <span style="color:#d2a8ff;font-weight:bold">gmsg {</span>
+</span></span><span style="display:flex"><span>    <span style="color:#d2a8ff;font-weight:bold">local</span> diff stats
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>    <span style="color:#79c0ff">stats</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">$(</span><span style="color:#d2a8ff;font-weight:bold">git</span> <span style="color:#d2a8ff;font-weight:bold">diff</span> <span style="color:#f0883e">--stat</span> <span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">$@</span><span style="color:#a5d6ff">&#34;</span><span style="color:#ff7b72;font-weight:bold">)</span> <span style="color:#ff7b72;font-weight:bold">||</span> <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex"><span>    <span style="color:#ff7b72;font-weight:bold">[[</span> <span style="color:#ff7b72;font-weight:bold">-</span>n <span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">$stats</span><span style="color:#a5d6ff">&#34;</span> <span style="color:#ff7b72;font-weight:bold">]]</span> <span style="color:#ff7b72;font-weight:bold">||</span> <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>    <span style="color:#79c0ff">diff</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">$(</span><span style="color:#d2a8ff;font-weight:bold">git</span> <span style="color:#d2a8ff;font-weight:bold">diff</span> <span style="color:#f0883e">--no-color</span> <span style="color:#f0883e">--unified</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">0</span> <span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">$@</span><span style="color:#a5d6ff">&#34;</span><span style="color:#ff7b72;font-weight:bold">)</span> <span style="color:#ff7b72;font-weight:bold">||</span> <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>    <span style="color:#d2a8ff;font-weight:bold">llm</span> <span style="color:#a5d6ff">&lt;&lt;EOF
+</span></span></span><span style="display:flex"><span><span style="color:#a5d6ff">Write a commit message summarizing the following changes.
+</span></span></span><span style="display:flex"><span><span style="color:#a5d6ff">
+</span></span></span><span style="display:flex"><span><span style="color:#a5d6ff">- Do not use Markdown or add explanations.
+</span></span></span><span style="display:flex"><span><span style="color:#a5d6ff">- Explain significant code changes in the body.
+</span></span></span><span style="display:flex"><span><span style="color:#a5d6ff">
+</span></span></span><span style="display:flex"><span><span style="color:#a5d6ff">File statistics:
+</span></span></span><span style="display:flex"><span><span style="color:#a5d6ff">$stats
+</span></span></span><span style="display:flex"><span><span style="color:#a5d6ff">
+</span></span></span><span style="display:flex"><span><span style="color:#a5d6ff">Diff (possibly truncated):
+</span></span></span><span style="display:flex"><span><span style="color:#a5d6ff">${diff[1,4000]}
+</span></span></span><span style="display:flex"><span><span style="color:#a5d6ff">EOF</span>
+</span></span><span style="display:flex"><span><span style="color:#ff7b72;font-weight:bold">}</span>
+</span></span></code></pre></div><p>Don&rsquo;t want to toot my own horn here, but I love this simple implementation. By delegating argument parsing to <code>git diff</code>, I get quite a bit of functionality for free.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;tab-size:4;-webkit-text-size-adjust:none"><code class="language-fish" data-lang="fish"><span style="display:flex"><span><span style="color:#8b949e;font-style:italic"># Unstaged changes
+</span></span></span><span style="display:flex"><span><span style="color:#d2a8ff;font-weight:bold">gmsg</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#8b949e;font-style:italic"># Staged changes
+</span></span></span><span style="display:flex"><span><span style="color:#d2a8ff;font-weight:bold">gmsg</span> <span style="color:#f0883e">--cached</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#8b949e;font-style:italic"># Last commit
+</span></span></span><span style="display:flex"><span><span style="color:#d2a8ff;font-weight:bold">gmsg</span> HEAD~<span style="color:#a5d6ff">1</span> HEAD
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span><span style="color:#8b949e;font-style:italic"># Changes to a particular directory
+</span></span></span><span style="display:flex"><span><span style="color:#d2a8ff;font-weight:bold">gmsg</span> HEAD~<span style="color:#a5d6ff">5</span> HEAD <span style="color:#f0883e">-- src</span>/
+</span></span></code></pre></div><p>And of course, since generating a commit message and committing changes are two different things, I added one more function.</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;tab-size:4;-webkit-text-size-adjust:none"><code class="language-fish" data-lang="fish"><span style="display:flex"><span><span style="color:#ff7b72">function</span> <span style="color:#d2a8ff;font-weight:bold">gcommit {</span>
+</span></span><span style="display:flex"><span>    <span style="color:#d2a8ff;font-weight:bold">local</span> msg
+</span></span><span style="display:flex"><span>    <span style="color:#79c0ff">msg</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#79c0ff">$(</span><span style="color:#d2a8ff;font-weight:bold">gmsg</span> <span style="color:#f0883e">--cached</span><span style="color:#ff7b72;font-weight:bold">)</span> <span style="color:#ff7b72;font-weight:bold">||</span> <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex"><span>    <span style="color:#ff7b72;font-weight:bold">[[</span> <span style="color:#ff7b72;font-weight:bold">-</span>n <span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">$msg</span><span style="color:#a5d6ff">&#34;</span> <span style="color:#ff7b72;font-weight:bold">]]</span> <span style="color:#ff7b72;font-weight:bold">||</span> <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">1</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>    <span style="color:#d2a8ff;font-weight:bold">git</span> commit <span style="color:#f0883e">-e</span> <span style="color:#f0883e">-m</span> <span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">$msg</span><span style="color:#a5d6ff">&#34;</span>
+</span></span><span style="display:flex"><span><span style="color:#ff7b72;font-weight:bold">}</span>
+</span></span></code></pre></div><p>By using <code>-e</code>, Git will open <code>vim</code>, my favorite editor, with the proposed commit message already populated, letting me explain why I made a particular change, correct any inaccuracies or downgrade my emulator back to SDL2.</p>
+<h2 id="back-online">Back online</h2>
+<p>There&rsquo;s something about this little experiment that I&rsquo;ve been thinking about.</p>
+<p>When I use tools like OpenCode or Claude Code, I describe what I&rsquo;m trying to achieve and give an AI agent access to a collection of tools it can use to accomplish it. Among those tools is a shell.</p>
+<p>I happen to be pretty adept at using a shell. I&rsquo;ve accumulated a fairly extensive collection of aliases, functions and scripts in the process.</p>
+<p>For a number of things I do on a daily basis, I already know exactly how I&rsquo;d like to compose those tools and, every once in a while, use a little intelligence at the end of a pipeline.</p>
+<p>Turns out, I&rsquo;m not alone. There&rsquo;s already a tool far more sophisticated than mine, aptly named <a href="https://llm.datasette.io/"><code>llm</code></a>. In my defense, I couldn&rsquo;t have installed it anyway.</p>
+<p>I don&rsquo;t think we&rsquo;re done figuring out what the ideal developer experience looks like in the age of AI.</p>
+<div class="footnotes" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn:1">
+<p>Includes 8.6 seconds loading the model into memory.&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>Ollama reused 8,191 cached prompt tokens. That&rsquo;s why you see a decrease in prompt evaluation.&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+
+  
+</article>
+
+  <div class="reading-progress" aria-hidden="true"></div>
+  <script>
+    const bar = document.querySelector('.reading-progress');
+    const article = document.querySelector('article');
+    function updateProgress() {
+      const distance = article.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
+      const progress = distance > 0 ? Math.max(0, Math.min(1, window.scrollY / distance)) : 0;
+      bar.style.transform = `scaleX(${progress})`;
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    new ResizeObserver(updateProgress).observe(article);
+  </script>
+
+</main>
+  <footer><a href="/index.xml">RSS</a> · <a href="https://github.com/hpolloni">GitHub</a></footer>
+  
+</body>
+</html>
